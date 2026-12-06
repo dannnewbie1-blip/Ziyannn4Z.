@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rilzz.Chees — Game Catur</title>
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <link rel="stylesheet" href="game.css">
+  </head>
+  <body>
+    <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite" aria-label="Memuat permainan catur">
+      <div class="loading-content">
+        <div class="loading-emblem" aria-hidden="true">♞</div>
+        <p class="loading-kicker">DUA PEMAIN · SATU PAPAN</p>
+        <h2>Menyiapkan papan</h2>
+        <div class="loading-track" aria-hidden="true"><span></span></div>
+        <p class="loading-credit">POWERED BY <strong>AHMAD ZIYAN HABIBULLOH</strong></p>
+      </div>
+    </div>
+    <main class="game">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">DUA PEMAIN · SATU PAPAN</p>
+          <h1>Rilzz.Chees</h1>
+          <p class="creator-credit">Dibuat oleh <strong>AHMAD ZIYAN HABIBULLOH</strong></p>
+          <p class="copyright-notice">© 2026 AHMAD ZIYAN HABIBULLOH Hak Cipta Dilindungi Undang-Undang</p>
+        </div>
+        <div class="game-controls">
+          <a class="reset-button secondary-button" href="../index.html">← Kembali ke Portofolio</a>
+          <button id="menuButton" class="reset-button secondary-button" type="button" hidden>Menu</button>
+          <button id="resetButton" class="reset-button" type="button" hidden>Mulai ulang</button>
+          <button id="resignButton" class="reset-button secondary-button" type="button" hidden>Menyerah</button>
+        </div>
+      </header>
+
+      <section id="modeMenu" class="mode-menu" aria-label="Pilih mode permainan">
+        <p class="menu-intro">Pilih cara bermain</p>
+        <button id="singlePlayerButton" class="mode-button" type="button">
+          <span class="mode-icon" aria-hidden="true">♟</span>
+          <span><strong>Singleplayer</strong><small>Bermain melawan komputer</small></span>
+        </button>
+        <button id="multiplayerButton" class="mode-button" type="button">
+          <span class="mode-icon" aria-hidden="true">♟♙</span>
+          <span><strong>Multiplayer</strong><small>Bermain berdua di perangkat yang sama</small></span>
+        </button>
+      </section>
+
+      <section id="levelMenu" class="mode-menu level-menu" aria-label="Pilih level" hidden>
+        <p class="menu-intro">Pilih level komputer</p>
+        <button class="mode-button level-button" type="button" data-level="easy">
+          <span class="mode-icon" aria-hidden="true">♙</span>
+          <span><strong>Mudah</strong><small>Komputer memilih langkah secara acak</small></span>
+        </button>
+        <button class="mode-button level-button" type="button" data-level="medium">
+          <span class="mode-icon" aria-hidden="true">♞</span>
+          <span><strong>Menengah</strong><small>Komputer mempertimbangkan tangkapan dan posisi</small></span>
+        </button>
+        <button class="mode-button level-button" type="button" data-level="hard">
+          <span class="mode-icon" aria-hidden="true">♛</span>
+          <span><strong>Sulit</strong><small>Komputer memilih langkah dengan evaluasi lebih kuat</small></span>
+        </button>
+        <button id="backToModesButton" class="reset-button secondary-button" type="button">Kembali</button>
+      </section>
+
+      <div id="gamePlay" hidden>
+        <p id="gameStatus" class="status" aria-live="polite"></p>
+        <div class="game-layout">
+          <section class="board-area" aria-label="Permainan catur">
+            <div id="chessboard" class="board" role="grid" aria-label="Papan catur"></div>
+            <p class="help-text">Pilih bidak, lalu pilih kotak tujuan yang disorot.</p>
+            <footer>Promosi pion otomatis menjadi ratu.</footer>
+          </section>
+          <aside class="game-sidebar" aria-label="Riwayat permainan">
+            <h2>Langkah</h2>
+            <div id="moveHistory" class="move-history" aria-live="polite"></div>
+            <div class="captured-pieces">
+              <p><span>Ditangkap Putih</span><strong id="whiteCaptured">—</strong></p>
+              <p><span>Ditangkap Hitam</span><strong id="blackCaptured">—</strong></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <section id="winOverlay" class="win-overlay" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winDescription" hidden>
+        <div class="win-confetti" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="win-card">
+          <div class="win-emblem" aria-hidden="true">♛</div>
+          <p class="win-kicker">PERTANDINGAN SELESAI</p>
+          <h2 id="winTitle">Skakmat!</h2>
+          <p id="winDescription" class="win-description"></p>
+          <div class="win-actions">
+            <button id="winDismissButton" class="reset-button" type="button">Lihat papan</button>
+            <button id="winMenuButton" class="reset-button secondary-button" type="button">Kembali ke menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
